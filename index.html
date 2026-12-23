@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA — студия красоты</title>
+<meta name="description" content="Студия красоты VELORA. Подберите стрижку, уход за лицом, маникюр, оформление бровей и макияж. Составьте программу визита.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="VELORA — студия красоты"><meta property="og:image" content="media/share.jpg"><meta property="og:description" content="Пять направлений ухода в одном пространстве. Демонстрация студии VELORA.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4.2">
+<script type="module" src="main.js?v=4.1"></script></head>
+<body>
+<a class="skip" href="#services">К услугам</a>
+<main>
+<section id="home" class="cinema-home">
+<header>
+<a class="logo" href="#home"><img src="mark.svg" alt="">VELORA</a>
+<nav id="nav"><a href="#services">Услуги</a><a href="#rituals">Ритуалы</a><a href="#studio">О студии</a><a href="#team">Мастера</a><a href="#works">Портфолио</a><a href="#contacts">Контакты</a></nav>
+<button class="pill line" data-book>Записаться <i class="ne"></i></button>
+<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><b></b><b></b></button>
+</header>
+<div class="intro">
+<div class="kicker">VELORA  ·  СТУДИЯ КРАСОТЫ</div>
+<h1>Искусство <em>быть собой.</em></h1>
+<p>Пять направлений красоты. Один момент только для вас.</p>
+</div>
+<div class="hero-screen">
+<picture><source media="(max-width:680px)" srcset="media/mobile.webp"><img fetchpriority="high" src="media/portrait.webp" alt=""></picture>
+<video id="film" playsinline muted preload="metadata" aria-hidden="true"></video>
+<div class="film-label"><span>VELORA / BEAUTY FILM</span><span>01 — 07</span></div>
+<div class="frame-corner top-left"></div><div class="frame-corner bottom-right"></div>
+<div class="screen-signature">Ваше время. Ваш образ.</div>
+</div>
+<div class="controls">
+<div class="sound">
+<button id="sound" aria-label="Фоновая музыка" aria-pressed="false"><span class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span>Включить музыку</span></button>
+<input id="volume" type="range" aria-label="Громкость" min="0" max="1" step=".01" value=".64" hidden>
+<audio loop preload="metadata" src="media/VELORA_DRIFTIN_73s.mp3"></audio>
+</div>
+<div class="hero-actions"><a href="#services" class="pill light">Выбрать услугу <i></i></a><button data-book class="pill line">Записаться <i class="ne"></i></button></div>
+<div class="player"><button id="pause" aria-label="Пауза"></button><span id="counter">01</span><span class="track"><b></b></span>07
+<button id="prev" class="circle" aria-label="Предыдущая сцена"><i></i></button><button id="next" class="circle" aria-label="Следующая сцена"><i></i></button></div>
+</div>
+<div class="chapter-strip" aria-label="Направления студии"><a href="#hair"><span>01</span> Волосы</a><a href="#skin"><span>02</span> Уход за лицом</a><a href="#nails"><span>03</span> Ногти</a><a href="#brows"><span>04</span> Брови и ресницы</a><a href="#makeup"><span>05</span> Макияж</a></div>
+</section>
+<section id="services" class="block">
+<div class="chapter-kicker">01 / ВАШИ РИТУАЛЫ</div><div class="head"><h2>Красота в деталях</h2><button data-book class="link">Моя программа <span class="count">0</span> <i></i></button></div>
+<p class="note">Демонстрационный каталог · Время указано для примера</p>
+<div id="directions"></div><div id="catalog"></div>
+</section>
+<section class="block" id="rituals" aria-labelledby="ritualTitle">
+<div class="chapter-kicker">02 / BEAUTY RITUALS</div>
+<div class="ritual-head"><h2 id="ritualTitle">Пять ритуалов <em>красоты</em></h2><p>Почувствуйте характер каждого направления. Живые детали работы мастера, фактуры и движения.</p></div>
+<div class="ritual-layout">
+<div class="ritual-nav" role="group" aria-label="Выберите ритуал">
+<button data-ritual="0" aria-pressed="true"><span>01</span><b>Волосы</b><i></i></button>
+<button data-ritual="1" aria-pressed="false"><span>02</span><b>Уход за лицом</b><i></i></button>
+<button data-ritual="2" aria-pressed="false"><span>03</span><b>Ногтевой сервис</b><i></i></button>
+<button data-ritual="3" aria-pressed="false"><span>04</span><b>Брови и ресницы</b><i></i></button>
+<button data-ritual="4" aria-pressed="false"><span>05</span><b>Макияж</b><i></i></button>
+</div>
+<div class="ritual-film">
+<div class="ritual-screen" id="ritualScreen"><video id="ritualVideo" muted playsinline loop preload="none" poster="media/v4/hair.webp" aria-label="Демонстрация выбранного ритуала"></video><span class="clip-tag" id="ritualIndex">01 / 05</span>
+<button class="clip-toggle" id="ritualPlay" aria-label="Воспроизвести видео"><span>▶</span></button></div>
+<div class="ritual-caption"><div><h3 id="ritualName">Движение и форма</h3><p id="ritualDesc">Укладка, блеск и мягкая текстура волос.</p></div><a id="ritualLink" class="pill" href="#hair">Выбрать услугу <i></i></a></div>
+</div></div><p class="motion-note">Иллюстративные видеоматериалы о процедурах.</p></section>
+<section id="studio" class="block dark">
+<div class="chapter-kicker">03 / ПРОСТРАНСТВО</div><h2>Место, где время принадлежит вам</h2>
+<p>Мы собрали пять направлений под одной крышей, чтобы за один визит можно было обновить стрижку, сделать маникюр и подготовиться к вечеру.</p>
+<div class="tour"><div id="room"></div><div><h3>Обзор студии</h3><div id="zones"></div><p id="roomText"></p><button class="link" id="roomLink"></button></div></div>
+<small>Визуализация интерьера демонстрационной студии</small>
+</section>
+<section class="block" id="journey" aria-labelledby="journeyTitle">
+<div class="chapter-kicker">04 / VELORA STORIES</div><h2 id="journeyTitle">Один визит. <em>Ваше преображение</em></h2>
+<p class="journey-sub">Подготовка к особому событию: от первого контакта с мастером до финального образа.</p>
+<div class="journey-screen" id="journeyScreen"><video id="journeyVideo" muted playsinline loop preload="none" poster="media/v4/journey.webp" aria-label="Иллюстративный фильм о подготовке к особому событию"></video><div class="journey-top"><span>VELORA STORIES / 01</span><span>00:30</span></div>
+<div class="story-overlay"><span id="storyNumber">01 / 05</span><strong id="storyName">Время для себя</strong><span id="storyText">Спокойное начало визита.</span></div><button class="clip-toggle" id="journeyPlay" aria-label="Воспроизвести фильм"><span>▶</span></button>
+</div><div class="journey-progress"><b id="journeyProgress"></b></div>
+<div class="story-chapters" role="group" aria-label="Главы фильма">
+<button data-story="0" aria-pressed="true"><span>01 · 00:00</span><b>Встреча</b></button>
+<button data-story="1" aria-pressed="false"><span>02 · 00:06</span><b>Подготовка</b></button>
+<button data-story="2" aria-pressed="false"><span>03 · 00:11</span><b>Точный штрих</b></button>
+<button data-story="3" aria-pressed="false"><span>04 · 00:17</span><b>Последние детали</b></button>
+<button data-story="4" aria-pressed="false"><span>05 · 00:23</span><b>Ваш образ</b></button>
+</div>
+<div class="journey-foot"><p class="motion-note">Иллюстративный фильм о подготовке к событию; не съёмка реальных клиентов VELORA.</p><button class="pill" data-book>Составить свою программу <i class="ne"></i></button></div></section>
+<section class="block" id="team"><div class="chapter-kicker">05 / ЛЮДИ</div><h2>В руках профессионалов</h2><p class="note">Демонстрационные профили и сгенерированные портреты</p><div id="people"></div></section>
+<section class="block dark" id="works"><div class="chapter-kicker">06 / ОБРАЗЫ</div><h2>Галерея вдохновения</h2><p class="note">Галерея идей для вашего образа. Сгенерированные иллюстрации, реальные работы студии пока не представлены.</p><div id="gallery"></div></section>
+<section id="programs" class="block"><div class="chapter-kicker">07 / СОЧЕТАНИЯ</div><h2>Ваш личный сценарий</h2><p class="note">Примеры сочетаний услуг. Состав можно изменить при записи.</p><div id="sets"></div></section>
+<section class="block" id="faq"><div class="chapter-kicker">08 / ДЕТАЛИ ВИЗИТА</div><h2>Вопросы и ответы</h2><div></div></section>
+</main>
+<footer class="dark block" id="contacts"><a class="logo" href="#home"><img src="mark.svg" alt="">VELORA</a><div class="chapter-kicker">09 / ВСТРЕЧА</div><h2>До встречи в VELORA</h2><div id="address"></div><button data-book class="pill light">Записаться <i class="ne"></i></button><nav><a href="#services">Услуги</a><a href="#rituals">Ритуалы</a><a href="#journey">Фильм</a><a href="#programs">Программы</a><a href="#faq">Вопросы</a><a href="#home">Наверх ↑</a></nav></footer>
+<button id="basket" class="pill" data-book hidden>Моя программа <span class="count"></span></button>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="booking" aria-labelledby="bookingTitle">
+<button class="close" aria-label="Закрыть">×</button><h3 id="bookingTitle">Запись в студию</h3>
+<p class="note">Деморежим. Время примерное. Данные никуда не отправляются, место не бронируется.</p>
+<form id="visit" novalidate>
+<label>Направление<select id="category"></select></label>
+<div class="add"><label>Услуга<select id="service"></select></label><button type="button" id="add" class="pill">Добавить</button></div>
+<div id="selected"></div>
+<div class="pair"><label>Желаемая дата<input required type="date" id="date"></label><label>Время<input required type="time" id="time"></label></div>
+<label>Имя<input required autocomplete="given-name" maxlength="70" id="client"></label>
+<label>Телефон<input required type="tel" autocomplete="tel" placeholder="+7 000 000-00-00" maxlength="25" id="phone"></label>
+<label>Комментарий <small>необязательно</small><textarea maxlength="500" rows="2" id="comment"></textarea></label>
+<p id="error" role="alert"></p>
+<div class="actions"><button class="pill">Проверить заявку <i></i></button><button type="button" class="closeForm">Отмена</button></div>
+</form><div id="review" hidden></div></dialog>
+</body></html>
+
