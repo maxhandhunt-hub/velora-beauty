@@ -47,11 +47,12 @@ sync();setInterval(tick,80)
 // User preference is respected; audible autoplay can be blocked by the browser.
 let wantsMusic=true, pendingMusic=false
 try{wantsMusic=localStorage.getItem('veloraSoundV2')!=='off'}catch{}
+try{const saved=localStorage.getItem('veloraMusicVolume');if(saved!==null&&Number.isFinite(+saved))vol.value=Math.max(0,Math.min(1,+saved))}catch{}
 music.volume=+vol.value
 function soundUI(){
  const on=!music.paused
  sound.setAttribute('aria-pressed',String(on))
- sound.lastElementChild.textContent=on?'Музыка включена':'Включить музыку'
+ sound.lastElementChild.textContent=on?'Музыка включена':'Включить звук'
  vol.hidden=!on
 }
 function saveSound(){try{localStorage.setItem('veloraSoundV2',wantsMusic?'on':'off')}catch{}}
@@ -62,16 +63,13 @@ async function tryMusic(){
 }
 sound.onclick=()=>{
  if(!music.paused){wantsMusic=false;saveSound();music.pause();soundUI()}
- else{wantsMusic=true;saveSound();if(+vol.value===0)vol.value=.64;music.volume=+vol.value;tryMusic()}
+ else{wantsMusic=true;saveSound();music.volume=+vol.value;tryMusic()}
 }
 music.addEventListener('play',soundUI);music.addEventListener('pause',soundUI)
 music.addEventListener('error',()=>{sound.lastElementChild.textContent='Музыка недоступна';vol.hidden=true})
-vol.oninput=()=>music.volume=+vol.value
-// Autoplay attempt, then first intentional interaction if browser requires a gesture.
+vol.oninput=()=>{music.volume=+vol.value;try{localStorage.setItem('veloraMusicVolume',vol.value)}catch{}}
+// Portfolio links request audio via ?sound=on; browser may require the explicit sound button.
 window.addEventListener('load',tryMusic,{once:true})
-function gesture(e){if(wantsMusic&&music.paused&&!e.target.closest('#sound,#volume'))tryMusic()}
-document.addEventListener('click',gesture)
-document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')gesture(e)})
 soundUI()
 const menu=$('#menu')
 function toggle(open){menu.setAttribute('aria-expanded',open);$('#nav').classList.toggle('open',open)}
